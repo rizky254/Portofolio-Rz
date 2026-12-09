@@ -1,0 +1,985 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7faf8;
+    color: #17241f;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.site-header {
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #e6eee9;
+
+    position: relative;
+    z-index: 50;
+}
+
+.navbar {
+    width: min(1120px, calc(100% - 50px));
+
+    min-height: 115px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* =========================================
+   BRAND TEXT
+========================================= */
+
+.brand {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    color: #007d61;
+}
+
+.brand strong {
+    font-size: 28px;
+    font-weight: 800;
+
+    letter-spacing: -1px;
+}
+
+.brand span {
+    color: #7b8782;
+
+    font-size: 13px;
+
+    letter-spacing: .3px;
+}
+
+
+
+/* =========================================
+   HAMBURGER
+========================================= */
+
+.menu-toggle {
+    width: 56px;
+    height: 56px;
+
+    border: none;
+    border-radius: 16px;
+
+    background: #007d61;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.menu-toggle:hover {
+    background: #00664f;
+
+    transform: translateY(-2px);
+}
+
+.menu-toggle span {
+    width: 27px;
+    height: 3px;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+}
+
+
+
+/* =========================================
+   OVERLAY
+========================================= */
+
+.overlay {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, .45);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: .3s;
+
+    z-index: 90;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+
+/* =========================================
+   MENU SAMPING
+========================================= */
+
+.nav-menu {
+    position: fixed;
+
+    top: 0;
+    right: -380px;
+
+    width: 350px;
+    max-width: 88vw;
+
+    height: 100vh;
+
+    padding: 30px;
+
+    background: #ffffff;
+
+    box-shadow: -15px 0 40px rgba(0, 0, 0, .12);
+
+    z-index: 100;
+
+    transition: right .4s ease;
+}
+
+.nav-menu.active {
+    right: 0;
+}
+
+.close-menu {
+    position: absolute;
+
+    top: 18px;
+    right: 22px;
+
+    border: none;
+    background: none;
+
+    color: #007d61;
+
+    font-size: 36px;
+
+    cursor: pointer;
+}
+
+.nav-menu-brand {
+    margin-top: 40px;
+
+    padding-bottom: 24px;
+
+    border-bottom: 1px solid #e2ebe7;
+}
+
+.nav-menu-brand strong {
+    display: block;
+
+    color: #007d61;
+
+    font-size: 30px;
+}
+
+.nav-menu-brand span {
+    color: #7c8984;
+
+    font-size: 12px;
+}
+
+.nav-menu a {
+    display: block;
+
+    margin-top: 8px;
+
+    padding: 14px;
+
+    border-radius: 11px;
+
+    color: #1b2924;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    transition: .25s;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: #007d61;
+
+    background: #fff5ce;
+
+    transform: translateX(5px);
+}
+
+
+
+/* =========================================
+   PRODUCT PAGE
+========================================= */
+
+.product-page {
+    width: 100%;
+
+    padding-bottom: 90px;
+
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(220, 190, 60, .12),
+            transparent 25%
+        ),
+        linear-gradient(
+            180deg,
+            #f0faf6 0%,
+            #ffffff 50%,
+            #f5faf8 100%
+        );
+}
+
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.product-hero {
+    width: min(1050px, calc(100% - 50px));
+
+    margin: auto;
+
+    padding: 70px 0 60px;
+}
+
+.hero-label {
+    margin-bottom: 25px;
+
+    color: #b2962b;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+}
+
+.product-hero h1 {
+    max-width: 800px;
+
+    margin-bottom: 24px;
+
+    color: #15221e;
+
+    font-size: clamp(45px, 7vw, 75px);
+
+    line-height: 1.03;
+
+    letter-spacing: -3px;
+
+    font-weight: 800;
+}
+
+.product-hero h1 span {
+    color: #008263;
+}
+
+.product-hero > p {
+    max-width: 650px;
+
+    margin-bottom: 30px;
+
+    color: #6e7c76;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+}
+
+
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.hero-buttons {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 13px;
+}
+
+.btn-primary,
+.btn-secondary {
+    min-height: 53px;
+
+    padding: 14px 23px;
+
+    border-radius: 13px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    transition: .3s;
+}
+
+.btn-primary {
+    color: #ffffff;
+
+    background: #007d61;
+
+    box-shadow: 0 9px 20px rgba(0, 125, 97, .17);
+}
+
+.btn-primary:hover {
+    background: #00664f;
+
+    transform: translateY(-2px);
+}
+
+.btn-primary span {
+    margin-left: 10px;
+
+    font-size: 20px;
+}
+
+.btn-secondary {
+    color: #007d61;
+
+    background: #ffffff;
+
+    border: 1px solid #008366;
+}
+
+.btn-secondary:hover {
+    background: #edf8f4;
+}
+
+
+
+/* =========================================
+   KARTU BSI EMAS
+========================================= */
+
+.emas-card {
+    width: min(1050px, calc(100% - 50px));
+
+    min-height: 430px;
+
+    margin: auto;
+
+    padding: 45px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 30px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #008465,
+            #00654e
+        );
+
+    box-shadow:
+        0 25px 55px rgba(0, 91, 70, .17);
+}
+
+.emas-card-top {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+}
+
+.emas-mini {
+    color: #f1d35b;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+}
+
+.emas-card h2 {
+    margin-top: 12px;
+
+    font-size: clamp(45px, 6vw, 68px);
+
+    line-height: 1;
+
+    letter-spacing: -3px;
+
+    font-weight: 800;
+}
+
+.emas-card h2 span {
+    color: #f3d35b;
+}
+
+.emas-mark {
+    color: #f3d35b;
+
+    font-size: 22px;
+
+    font-weight: 900;
+
+    letter-spacing: 4px;
+}
+
+.emas-line {
+    width: 100%;
+    height: 1px;
+
+    margin: 35px 0;
+
+    background: rgba(255, 255, 255, .18);
+}
+
+.emas-description {
+    max-width: 620px;
+
+    color: rgba(255, 255, 255, .85);
+
+    font-size: 18px;
+
+    line-height: 1.75;
+}
+
+.emas-button {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 28px;
+
+    padding: 13px 20px;
+
+    border-radius: 11px;
+
+    background: #f3d35b;
+
+    color: #194238;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    transition: .3s;
+}
+
+.emas-button:hover {
+    transform: translateY(-3px);
+
+    background: #ffdf70;
+}
+
+
+
+/* =========================================
+   DEKORASI
+========================================= */
+
+.gold-circle {
+    position: absolute;
+
+    border: 1px solid rgba(255, 255, 255, .12);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.circle-one {
+    width: 430px;
+    height: 430px;
+
+    right: -160px;
+    top: -210px;
+}
+
+.circle-two {
+    width: 300px;
+    height: 300px;
+
+    right: -80px;
+    bottom: -180px;
+}
+
+
+
+/* =========================================
+   ABOUT PRODUCT
+========================================= */
+
+.about-product {
+    width: min(850px, calc(100% - 50px));
+
+    margin: 105px auto 95px;
+
+    text-align: center;
+}
+
+.section-title > span,
+.information-title > span {
+    color: #b2962b;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+}
+
+.section-title h2,
+.information-title h2 {
+    margin-top: 12px;
+
+    color: #16241f;
+
+    font-size: clamp(34px, 5vw, 52px);
+
+    line-height: 1.1;
+
+    letter-spacing: -2px;
+
+    font-weight: 800;
+}
+
+.about-product > p {
+    max-width: 700px;
+
+    margin: 25px auto 0;
+
+    color: #72807a;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+}
+
+
+
+/* =========================================
+   FEATURES
+========================================= */
+
+.features {
+    width: min(1050px, calc(100% - 50px));
+
+    margin: 0 auto 105px;
+}
+
+.center {
+    text-align: center;
+
+    margin-bottom: 40px;
+}
+
+.feature-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 18px;
+}
+
+.feature-card {
+    min-height: 260px;
+
+    padding: 28px;
+
+    background: #ffffff;
+
+    border: 1px solid #e1ebe7;
+
+    border-radius: 20px;
+
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, .06);
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+
+    margin-bottom: 25px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    color: #007d61;
+
+    background: #e8f6f1;
+
+    font-size: 13px;
+
+    font-weight: 800;
+}
+
+.feature-card h3 {
+    margin-bottom: 12px;
+
+    color: #18251f;
+
+    font-size: 19px;
+}
+
+.feature-card p {
+    color: #75817c;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+
+
+/* =========================================
+   INFORMATION
+========================================= */
+
+.information {
+    width: min(980px, calc(100% - 50px));
+
+    margin: 0 auto 105px;
+
+    display: grid;
+
+    grid-template-columns: .8fr 1.2fr;
+
+    gap: 65px;
+}
+
+.information-title h2 {
+    font-size: 40px;
+}
+
+.information-list {
+    border-top: 1px solid #dfe9e5;
+}
+
+.information-item {
+    padding: 22px 0;
+
+    display: grid;
+
+    grid-template-columns: 45px 1fr;
+
+    gap: 12px;
+
+    border-bottom: 1px solid #dfe9e5;
+}
+
+.number {
+    color: #b79a31;
+
+    font-size: 13px;
+
+    font-weight: 800;
+}
+
+.information-item h3 {
+    margin-bottom: 7px;
+
+    color: #1a2822;
+
+    font-size: 18px;
+}
+
+.information-item p {
+    color: #75817c;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+
+
+/* =========================================
+   CTA
+========================================= */
+
+.product-cta {
+    width: min(1050px, calc(100% - 50px));
+
+    margin: auto;
+
+    padding: 55px 45px;
+
+    border-radius: 28px;
+
+    background: #007d61;
+
+    color: #ffffff;
+
+    text-align: center;
+}
+
+.product-cta > span {
+    color: #f3d35b;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+}
+
+.product-cta h2 {
+    max-width: 700px;
+
+    margin: 15px auto 25px;
+
+    font-size: clamp(30px, 5vw, 48px);
+
+    line-height: 1.1;
+
+    letter-spacing: -2px;
+}
+
+.product-cta a {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 13px 21px;
+
+    border-radius: 11px;
+
+    background: #f3d35b;
+
+    color: #184138;
+
+    font-size: 14px;
+
+    font-weight: 800;
+}
+
+
+
+/* =========================================
+   RESPONSIVE HP
+========================================= */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        width: calc(100% - 32px);
+
+        min-height: 100px;
+    }
+
+    .brand strong {
+        font-size: 21px;
+    }
+
+    .brand span {
+        font-size: 9px;
+    }
+
+    .menu-toggle {
+        width: 50px;
+        height: 50px;
+    }
+
+
+    .product-hero {
+        width: calc(100% - 40px);
+
+        padding: 55px 0;
+    }
+
+    .hero-label {
+        font-size: 10px;
+
+        letter-spacing: 2px;
+    }
+
+    .product-hero h1 {
+        font-size: 44px;
+
+        letter-spacing: -2px;
+    }
+
+    .product-hero > p {
+        font-size: 16px;
+    }
+
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+    }
+
+
+    .emas-card {
+        width: calc(100% - 40px);
+
+        min-height: 420px;
+
+        padding: 30px 25px;
+
+        border-radius: 25px;
+    }
+
+    .emas-card h2 {
+        font-size: 46px;
+
+        letter-spacing: -2px;
+    }
+
+    .emas-description {
+        font-size: 16px;
+    }
+
+
+    .about-product,
+    .features,
+    .information,
+    .product-cta {
+        width: calc(100% - 40px);
+    }
+
+
+    .about-product {
+        margin-top: 85px;
+
+        margin-bottom: 80px;
+    }
+
+
+    .about-product > p {
+        font-size: 15px;
+    }
+
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .features {
+        margin-bottom: 85px;
+    }
+
+
+    .information {
+        display: block;
+
+        margin-bottom: 85px;
+    }
+
+
+    .information-title {
+        margin-bottom: 40px;
+    }
+
+
+    .product-cta {
+        padding: 45px 25px;
+    }
+
+}
+
+
+
+/* =========================================
+   HP KECIL
+========================================= */
+
+@media (max-width: 380px) {
+
+    .navbar {
+        width: calc(100% - 24px);
+    }
+
+    .brand strong {
+        font-size: 18px;
+    }
+
+    .brand span {
+        font-size: 8px;
+    }
+
+    .product-hero,
+    .emas-card,
+    .about-product,
+    .features,
+    .information,
+    .product-cta {
+        width: calc(100% - 30px);
+    }
+
+    .product-hero h1 {
+        font-size: 38px;
+    }
+
+    .emas-card h2 {
+        font-size: 41px;
+    }
+
+}
